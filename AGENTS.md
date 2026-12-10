@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep research indicators in bundled, pinned-snapshot JSON derived directly from the public CSVs; a read-only research platform needs no backend.
+- Keep demographic calculations in pure shared selectors so charts, tables, exports and regression tests use the same rules.
+- Keep each content section in its own TanStack leaf route and shared navigation in the root shell to preserve independent URLs and metadata.
+- Treat geographic boundaries as cartography only; join by ISO3 to the research observations, never use geography to supply indicator values.
